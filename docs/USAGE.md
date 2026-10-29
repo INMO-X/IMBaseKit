@@ -372,13 +372,13 @@ R2 也走 `hostApp`：`inmox://hostApp/r2DeviceSetting`、`r2NewbieGuide`、`r2M
 
 `IMBuildRegion` 看主工程 bundle id，不看编译标记，也没有 `current`、`identifier`、`configure()`。
 
-| bundle id | `AppType` | `isDomestic` | `isGlobal` |
-|---|---|---|---|
-| `com.inmox.next` | `.INMO_Moment` | true | false |
-| `com.inmox.next.global` | `.INMO_R_Global` | false | true |
-| 其它 | `.unknown` | false | false |
+| bundle id | `AppType` | `isDomestic` | `isGlobal` | `isINMOMoment` | `isINMOX` |
+|---|---|---|---|---|---|
+| `com.inmox.next` | `.INMO_Moment` | true | false | true | false |
+| `com.inmox.next.global` | `.INMO_R_Global` | false | true | false | true |
+| 其它 | `.unknown` | false | false | false | false |
 
-`.INMO_R` 和 `.INMO_Moment_Global` 的 id 目前是空字符串，真实 bundle id 不会匹配它们。对不上时两个属性都是 false。
+`isINMOMoment` 覆盖 `.INMO_Moment` 和 `.INMO_Moment_Global`。`isINMOX` 覆盖 `.INMO_R` 和 `.INMO_R_Global`。`.INMO_R` 和 `.INMO_Moment_Global` 的 id 目前是空字符串，真实 bundle id 不会匹配它们。对不上时这些属性都是 false。
 
 ```swift
 if IMBuildRegion.isGlobal {
@@ -446,7 +446,7 @@ auth.isAvailable(for: .bluetooth) { available, error in
 | `IMLaunchItemToken` | 文件级 token 注册 |
 | `IMLaunchItemLogger` | 观察启动项执行顺序 |
 | `IM_FUNCTION_EXPORT` | ObjC 宏，把函数写入 `__<key>` 段 |
-| `IMBuildRegion` | `isDomestic` / `isGlobal`，按主 bundle 的 `AppType` 判断 |
+| `IMBuildRegion` | `isDomestic` / `isGlobal` / `isINMOMoment` / `isINMOX`，按主 bundle 的 `AppType` 判断 |
 | `IMSystemAuthManager` | 系统权限查询与申请 |
 | `AuthType` / `AuthStatus` | 权限种类与授权结果 |
 | `IMUtils.set(uid:token:)` | 注入内存中的用户 id 与 access token |

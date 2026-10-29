@@ -403,6 +403,12 @@ public func openAccountKitRouter(_ url: Foundation::URL?, params: [Swift::String
   @objc deinit
 }
 public enum IMBuildRegion {
+  public static var isINMOMoment: Swift::Bool {
+    get
+  }
+  public static var isINMOX: Swift::Bool {
+    get
+  }
   public static var isDomestic: Swift::Bool {
     get
   }
