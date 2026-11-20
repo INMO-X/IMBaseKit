@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
 // swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name IMBaseKit
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import AVFAudio
 import Alamofire
 import CocoaLumberjack
@@ -103,6 +103,8 @@ extension Swift::Bool {
   case unknown = 0
   case INMO_R
   case INMO_R_Global
+  case INMO_C110
+  case INMO_C110_Global
   case INMO_Moment
   case INMO_Moment_Global
   public var teamId: Swift::String {
@@ -406,6 +408,9 @@ public enum IMBuildRegion {
   public static var isINMOMoment: Swift::Bool {
     get
   }
+  public static var isINMOC110: Swift::Bool {
+    get
+  }
   public static var isINMOX: Swift::Bool {
     get
   }
@@ -533,6 +538,8 @@ extension IMBaseKit::IMKit where Base == Foundation::NSNotification.Foundation::
   @discardableResult
   final public func download(_ target: RequestTarget, progress: Moya::ProgressBlock?, completion: @escaping Moya::Completion) -> (any Moya::Cancellable)?
   @discardableResult
+  final public func download(_ target: RequestTarget, destination: Alamofire::DownloadRequest.Alamofire::Destination? = nil, progress: Alamofire::Request.Alamofire::ProgressHandler? = nil, completion: IMBaseKit::IMCommonProvider<RequestTarget>.IMBaseKit::AlamofireDownloadCompletion? = nil) -> Alamofire::DownloadRequest?
+  @discardableResult
   final public func upload(_ target: RequestTarget, progress: Moya::ProgressBlock?, completion: @escaping Moya::Completion) -> (any Moya::Cancellable)?
   override public init(with plugins: [any Moya::PluginType] = super)
   @objc deinit
@@ -636,8 +643,8 @@ extension IMBaseKit::IMCommonResponse {
     @objc get
     @objc set
   }
-  public func switchToEnviroment(_ envi: IMBaseKit::Environment, prepare: ((_ proceed: @escaping () -> Swift::Void) -> Swift::Void)? = nil, completion: @escaping () -> Swift::Void)
   @objc override dynamic public init()
+  public func switchToEnviroment(_ envi: IMBaseKit::Environment, prepare: ((_ proceed: @escaping () -> Swift::Void) -> Swift::Void)? = nil, completion: @escaping () -> Swift::Void)
   @objc deinit
 }
 @objc public class IMEnvironmentModel : ObjectiveC::NSObject {
@@ -682,12 +689,10 @@ extension IMBaseKit::Environment : Swift::CustomStringConvertible {
 @objc public protocol IMHostAppRouterServiceProtocol : IMBaseKit::TheRouterServiceProtocol {
   @objc optional func toAccountSecurity(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
   @objc optional func toEditProfile(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toFeedback(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
   @objc optional func toChooseProduct(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
   @objc optional func toSearchDevice(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
-  @objc optional func toR2DeviceSetting(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
-  @objc optional func toR2NewbieGuide(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
-  @objc optional func toR2ModifyGlassName(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
-  @objc optional func toR2AboutGlass(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toDeviceRename(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
   @objc optional func toC100NewbieGuide(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
   @objc optional func toC100GuideDetail(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
   @objc optional func toC100IllustratedGuide(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
@@ -696,6 +701,12 @@ extension IMBaseKit::Environment : Swift::CustomStringConvertible {
   @objc optional func toC110SettingsEntry(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
   @objc optional func toC110CaptureSettings(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
   @objc optional func toC110ControlSettings(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toC110AboutDevice(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toC110Feedback(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toR2DeviceSetting(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
+  @objc optional func toR2NewbieGuide(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler) -> Swift::Bool
+  @objc optional func toR2ModifyGlassName(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
+  @objc optional func toR2AboutGlass(_ params: [Swift::String : Any]?, completion: IMBaseKit::ComplateHandler)
 }
 public func hostAppRouter() -> (any IMBaseKit::IMHostAppRouterServiceProtocol)?
 @discardableResult
@@ -1029,6 +1040,7 @@ extension IMBaseKit::IMNetworkListener {
   }
 }
 public class IMNetworkProvider<RequestTarget> where RequestTarget : Moya::TargetType {
+  public typealias AlamofireDownloadCompletion = @Sendable (Alamofire::AFDownloadResponse<Foundation::URL?>) -> Swift::Void
   public init(with plugins: [any Moya::PluginType] = [])
   @objc deinit
 }
@@ -1060,12 +1072,10 @@ public enum IMRouterPath {
   public static let unregisterAccount: Swift::String
   public static let accountSecurity: Swift::String
   public static let editProfile: Swift::String
+  public static let feedback: Swift::String
   public static let chooseProduct: Swift::String
   public static let searchDevice: Swift::String
-  public static let r2DeviceSetting: Swift::String
-  public static let r2ModifyGlassName: Swift::String
-  public static let r2AboutGlass: Swift::String
-  public static let r2NewbieGuide: Swift::String
+  public static let deviceRename: Swift::String
   public static let c100NewbieGuide: Swift::String
   public static let c100GuideDetail: Swift::String
   public static let c100IllustratedGuide: Swift::String
@@ -1074,6 +1084,12 @@ public enum IMRouterPath {
   public static let c110SettingsEntry: Swift::String
   public static let c110CaptureSettings: Swift::String
   public static let c110ControlSettings: Swift::String
+  public static let c110AboutDevice: Swift::String
+  public static let c110Feedback: Swift::String
+  public static let r2DeviceSetting: Swift::String
+  public static let r2ModifyGlassName: Swift::String
+  public static let r2AboutGlass: Swift::String
+  public static let r2NewbieGuide: Swift::String
   public static let innerWeb: Swift::String
   public static let outterWeb: Swift::String
   public static let scanCode: Swift::String
@@ -1088,12 +1104,10 @@ public enum IMRouterURL {
   public static let unregisterAccount: Swift::String
   public static let accountSecurity: Swift::String
   public static let editProfile: Swift::String
+  public static let feedback: Swift::String
   public static let chooseProduct: Swift::String
   public static let searchDevice: Swift::String
-  public static let r2DeviceSetting: Swift::String
-  public static let r2NewbieGuide: Swift::String
-  public static let r2ModifyGlassName: Swift::String
-  public static let r2AboutGlass: Swift::String
+  public static let deviceRename: Swift::String
   public static let c100NewbieGuide: Swift::String
   public static let c100GuideDetail: Swift::String
   public static let c100IllustratedGuide: Swift::String
@@ -1102,6 +1116,12 @@ public enum IMRouterURL {
   public static let c110SettingsEntry: Swift::String
   public static let c110CaptureSettings: Swift::String
   public static let c110ControlSettings: Swift::String
+  public static let c110AboutDevice: Swift::String
+  public static let c110Feedback: Swift::String
+  public static let r2DeviceSetting: Swift::String
+  public static let r2NewbieGuide: Swift::String
+  public static let r2ModifyGlassName: Swift::String
+  public static let r2AboutGlass: Swift::String
   public static let innerWeb: Swift::String
   public static let outterWeb: Swift::String
   public static let scanCode: Swift::String
@@ -1109,12 +1129,10 @@ public enum IMRouterURL {
 public let RouterUnregisterAccountUrl: Swift::String
 public let RouterAccountSecurityUrl: Swift::String
 public let RouterEditProfileUrl: Swift::String
+public let RouterFeedbackUrl: Swift::String
 public let RouterChooseProductUrl: Swift::String
 public let RouterSearchDeviceUrl: Swift::String
-public let RouterR2SettingUrl: Swift::String
-public let RouterR2GuideUrl: Swift::String
-public let RouterR2ModifyGlassNameUrl: Swift::String
-public let RouterR2AboutGlassUrl: Swift::String
+public let RouterDeviceRenameUrl: Swift::String
 public let RouterC100GuideUrl: Swift::String
 public let RouterC100GuideDetailUrl: Swift::String
 public let RouterC100IllustratedGuideUrl: Swift::String
@@ -1123,6 +1141,12 @@ public let RouterC100TroubleshootUrl: Swift::String
 public let RouterC110SettingsEntryUrl: Swift::String
 public let RouterC110CaptureSettingsUrl: Swift::String
 public let RouterC110ControlSettingsUrl: Swift::String
+public let RouterC110AboutDeviceUrl: Swift::String
+public let RouterC110FeedbackUrl: Swift::String
+public let RouterR2SettingUrl: Swift::String
+public let RouterR2GuideUrl: Swift::String
+public let RouterR2ModifyGlassNameUrl: Swift::String
+public let RouterR2AboutGlassUrl: Swift::String
 public let RouterInnerWebUrl: Swift::String
 public let RouterOutterWebUrl: Swift::String
 public let RouterScanCodeUrl: Swift::String
@@ -1169,6 +1193,7 @@ final public class IMStatusCodeAlertPlugin : Moya::PluginType {
   case authorized = 0
   case denied
   case notDetermined
+  case authNotAvailable
   public init?(rawValue: Swift::UInt)
   public typealias RawValue = Swift::UInt
   public var rawValue: Swift::UInt {
@@ -1188,9 +1213,7 @@ final public class IMStatusCodeAlertPlugin : Moya::PluginType {
   @objc deinit
 }
 extension IMBaseKit::IMSystemAuthManager : CoreLocation::CLLocationManagerDelegate {
-  @available(iOS 14.0, *)
   @objc dynamic public func locationManagerDidChangeAuthorization(_ manager: CoreLocation::CLLocationManager)
-  @objc dynamic public func locationManager(_ manager: CoreLocation::CLLocationManager, didChangeAuthorization status: CoreLocation::CLAuthorizationStatus)
 }
 extension IMBaseKit::IMSystemAuthManager : CoreBluetooth::CBCentralManagerDelegate {
   @objc dynamic public func centralManagerDidUpdateState(_ central: CoreBluetooth::CBCentralManager)

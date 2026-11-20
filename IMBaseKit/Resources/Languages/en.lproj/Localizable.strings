@@ -203,17 +203,16 @@
 "device_bt_illustration_title" = "Bluetooth";
 "device_bt_switch_desc" = "To pair glasses, turn on Bluetooth in system settings.";
 "device_bt_switch_title" = "Turn on Bluetooth to pair glasses";
-"device_c100_connect_guide_desc" = "Go to system Bluetooth settings, find the glasses named [INMO Moment Max] plus the 4-digit code, then tap to connect.";
-"device_c100_connect_guide_not_found" = "Can't find INMO Moment Max? ";
+"device_c100_connect_guide_desc" = "Go to system Bluetooth settings, find the glasses named [%1$@] plus the 4-digit code, then tap to connect.";
+"device_c100_connect_guide_not_found" = "Can't find %1$@? ";
 "device_c100_connect_guide_retry_connected" = "Already connected? Keep connecting";
 "device_c100_connect_guide_title" = "Select your glasses' Bluetooth to connect";
 "device_c100_connect_guide_view_solution" = "View solutions";
-"device_c100_illustration_glasses_name" = "INMO Moment Max 1234";
 "device_c100_troubleshoot_hint_action" = "“Forget This Device”";
 "device_c100_troubleshoot_hint_prefix" = "Please choose ";
 "device_c100_troubleshoot_step1_desc" = "Press the \"Function Button\" 7 times consecutively until the blue light blinking;\nit takes about 1–2 minutes for the glasses to clear pairing info and return to a pairable state, with the blue light blinking.";
 "device_c100_troubleshoot_step1_title" = "Step 1 Clear the glasses pairing info";
-"device_c100_troubleshoot_step2_desc" = "Go to your system Bluetooth settings and find the glasses named [INMO Moment Max] + 4-digit code";
+"device_c100_troubleshoot_step2_desc" = "Go to your system Bluetooth settings and find the glasses named [%1$@] + 4-digit code";
 "device_c100_troubleshoot_step2_title" = "Step 2 Remove the older Bluetooth pairing";
 "device_c100_troubleshoot_step3_title" = "Step 3 Select the glasses' Bluetooth and connect";
 "device_c100_troubleshoot_title" = "Troubleshooting";
@@ -244,6 +243,10 @@
 "c100_settings_section_basic" = "Glasses";
 "c100_settings_section_camera" = "Camera";
 "c100_settings_section_control" = "Controls";
+"c100_glasses_language_title" = "Glasses Language";
+"c100_glasses_language_zh" = "Chinese Voice";
+"c100_glasses_language_en" = "English Voice";
+"c100_glasses_language_ja" = "Japanese Voice";
 "device_firmware_update_available" = "Update";
 "device_settings_about_device" = "About Glasses";
 "device_settings_firmware_upgrade" = "Firmware Update";
@@ -316,6 +319,7 @@
 "ota_c100_legacy_bin_missing" = "WQ7036 firmware (.bin) was not found in the package";
 "ota_c100_legacy_ambiguous_format" = "The package contains multiple .%@ files, so the firmware to install cannot be determined";
 "ota_c100_legacy_repack_failed" = "Failed to repack the firmware package";
+"ota_do_not_interrupt_tip" = "During the upgrade, do not turn on Airplane Mode, turn off Wi-Fi, close the app, or leave the app running in the background.";
 "ota_download_complete_title" = "Firmware Download Complete";
 "ota_download_eta_format" = "About %d minutes";
 "ota_download_tip" = "Download time depends on your network speed. Please be patient.";
@@ -353,6 +357,19 @@
 "update_found_title" = "New Version Available";
 "update_later" = "Later";
 "update_now" = "Update Now";
+"ota_cancel_download" = "Cancel Download";
+"ota_cancel_update" = "Cancel Update";
+"ota_cancel_update_confirm_message" = "Downloaded or transferred progress will not be kept.";
+"ota_cancel_update_confirm_title" = "Cancel the firmware update?";
+"ota_continue_update" = "Continue Update";
+"ota_nav_downloading" = "Firmware Download";
+"ota_nav_waiting_install" = "Ready to Install";
+"ota_nav_installing" = "Firmware Install";
+"ota_nav_success" = "Update Complete";
+"ota_nav_failure" = "Update Failed";
+"ota_firmware_downloaded_title" = "Firmware Downloaded";
+"ota_firmware_package_downloaded" = "The firmware package has been downloaded";
+"ota_waiting_install_tip" = "Tap Next to continue the remaining upgrade steps";
 
 // Glasses / Capture Settings
 "c100_aspect_1080p_16_9" = "1080P 16:9 Landscape";
@@ -373,10 +390,12 @@
 "c100_duration_1min_detail" = "Specs: each clip can last up to 60 seconds.\nEffect: a full segment, about 20–40 MB per file.\nBest for: talks, performances, and teaching that need a complete context.";
 "c100_duration_30s" = "30s";
 "c100_duration_30s_detail" = "Specs: each clip stops automatically at 30 seconds (factory default).\nEffect: standard clips, about 10–20 MB per file.\nBest for: everyday recording; a balance of sync time and clip length.";
-"c100_duration_3min" = "3min";
-"c100_duration_3min_detail" = "Specs: each clip can last up to 3 minutes.\nEffect: long segments, about 60–120 MB per file.\nBest for: full speeches, classes, and long conversations.";
+"c100_duration_2min" = "2min";
+"c100_duration_2min_detail" = "Specs: each clip can last up to 2 minutes.\nEffect: long segments, about 40–80 MB per file.\nBest for: full speeches, classes, and long conversations.";
 "c100_photo_3024x4032" = "6MP 3:4 Portrait";
 "c100_photo_4032x3024" = "12MP 4:3 Landscape";
+"c110_photo_12m_3_4" = "12MP 3:4 Portrait";
+"c110_photo_12m_4_3" = "12MP 4:3 Landscape";
 "c100_pickup_directional_30" = "Directional 30°";
 "c100_pickup_directional_30_detail" = "Specs: pickup cone ±15° (30° total), narrowest beam.\nEffect: focuses on the speaker in front; strongest background noise reduction (≈ −15 dB).\nBest for: one-on-one interviews, quiet meeting rooms, long-distance talk. Use this in noisy environments.";
 "c100_pickup_directional_60" = "Directional 60°";
@@ -386,6 +405,14 @@
 "c100_pickup_omnidirectional" = "Omnidirectional";
 "c100_pickup_omnidirectional_detail" = "Specs: 360° omnidirectional pickup, no beamforming.\nEffect: captures all sounds in the space and keeps the ambience.\nBest for: parties, concerts, large meeting rooms, ASMR, ambient sampling.";
 "c110_capture_settings_stabilization" = "Video Stabilization";
+"c110_duration_3min" = "3min";
+"c110_duration_3min_detail" = "Specs: each clip can last up to 3 minutes.\nEffect: long segments, about 60–120 MB per file.\nBest for: full speeches, classes, and long conversations.";
+"c110_video_1080p" = "1080P 30FPS";
+"c110_video_1080p_detail" = "Specs: 1920×1080, 30 fps, H.264 / MP4, stabilization on.\nEffect: 1080P.\nBest for: smaller files and broad playback compatibility.";
+"c110_video_2k" = "2K 30FPS";
+"c110_video_2k_detail" = "Specs: 2080×1560, 30 fps, H.264 / MP4, stabilization on (factory default).\nEffect: 2K.\nBest for: everyday recording.";
+"c110_video_4k" = "4K 25FPS";
+"c110_video_4k_detail" = "Specs: 3840×2160, 25 fps, H.264 / MP4, stabilization on.\nEffect: 4K at 25 fps.\nBest for: higher detail.";
 "c110_isp_log_save_title" = "Save Camera Debug Logs";
 "c110_recording_hint_title" = "Recording Cue Sound";
 "c110_stabilization_failed_toast" = "Stabilization failed. Original video saved.";
@@ -458,6 +485,10 @@
 "c100_home_sync_button" = "Sync";
 "c100_home_sync_completed" = "Sync complete";
 "c100_home_sync_failed" = "Sync failed";
+"c110_wifi_open_timeout" = "Timed out waiting for the glasses hotspot. Make sure the hotspot is on.";
+"c110_wifi_join_timeout" = "Timed out joining the glasses hotspot. Check that you are connected to it.";
+"c110_wifi_join_failed" = "Could not join the glasses hotspot. Connect to it manually and try again.";
+"c110_wifi_finish_timeout" = "Timed out leaving the glasses hotspot. Please try again.";
 "c100_home_syncing" = "Syncing, keep your glasses connected";
 "c100_home_tab_discover" = "Discover";
 "c100_home_vlog_card_subtitle" = "Turn everyday moments into cinematic clips";
@@ -667,6 +698,7 @@
 "c110_vision_http_not_implemented" = "This device returns images over HTTP, which is not supported yet.";
 "c110_vision_receive_image_failed_fmt" = "Failed to receive image: %@";
 "c110_vision_save_image_failed" = "Failed to save image";
+"c110_vision_capture_timeout" = "Photo capture timed out. Please try again.";
 
 // Moments
 "c100_moment_edit_summary_text_caption" = "Caption";
@@ -869,9 +901,6 @@
 "xa01_volume_title" = "Volume";
 
 // INMOX
-// Profile
-"newbie_guide_title" = "Quick Start";
-
 // Device
 "device_settings_device_name" = "Device Name";
 "device_settings_rename_placeholder" = "Enter device name";
@@ -891,7 +920,6 @@
 "r2_map_amap" = "Amap";
 "r2_map_baidu" = "Baidu Maps";
 "r2_map_tencent" = "Tencent Maps";
-"newbie_guide_title" = "Quick Start";
 "r2_newbie_step1_title" = "Power On";
 "r2_newbie_step1_description" = "Press and hold the left and right temple buttons together for 3 seconds to power on.";
 "r2_newbie_step2_title" = "Power Off";

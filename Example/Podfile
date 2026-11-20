@@ -3,7 +3,7 @@ use_frameworks! :linkage => :static
 
 target 'IMBaseKit_Example' do
   # pod 'IMBaseKit', :path => '../'
-  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.0'
+  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.2'
 end
 
 post_install do |installer|

@@ -1,6 +1,6 @@
 # IMBaseKit Example
 
-可运行 Demo，按 [docs/USAGE.md](../docs/USAGE.md) 的场景调用公开 API。依赖公开仓 tag `0.1.0` 的静态 XCFramework。
+可运行 Demo，按 [docs/USAGE.md](../docs/USAGE.md) 的场景调用公开 API。依赖公开仓 tag `0.1.2` 的静态 XCFramework。
 
 ```bash
 cd Example

@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'IMBaseKit'
-  s.version          = '0.1.0'
+  s.version          = '0.1.2'
   s.summary          = 'INMO X Project Base Develop Kit (static XCFramework)'
   s.description      = <<-DESC
   INMO X 项目私有基础开发套件的静态二进制。

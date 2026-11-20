@@ -203,17 +203,16 @@
 "device_bt_illustration_title" = "蓝牙";
 "device_bt_switch_desc" = "配对眼镜，请在系统设置中打开蓝牙开关";
 "device_bt_switch_title" = "配对眼镜需打开蓝牙";
-"device_c100_connect_guide_desc" = "请前往系统蓝牙设置内，找到眼镜蓝牙名称为【INMO Moment Max】+ 4 位编码，点击连接";
-"device_c100_connect_guide_not_found" = "未找到INMO Moment Max? ";
+"device_c100_connect_guide_desc" = "请前往系统蓝牙设置内，找到眼镜蓝牙名称为【%1$@】+ 4 位编码，点击连接";
+"device_c100_connect_guide_not_found" = "未找到%1$@? ";
 "device_c100_connect_guide_retry_connected" = "眼镜已连接？继续连接";
 "device_c100_connect_guide_title" = "请选择眼镜蓝牙并完成连接";
 "device_c100_connect_guide_view_solution" = "查看解决办法";
-"device_c100_illustration_glasses_name" = "INMO Moment Max 1234";
 "device_c100_troubleshoot_hint_action" = "【忽略此设备】";
 "device_c100_troubleshoot_hint_prefix" = "请选择";
 "device_c100_troubleshoot_step1_desc" = "连续按“功能键”7次，蓝灯闪烁；\n预计需要 1～2 分钟，眼镜将清除配对信息，眼镜恢复至蓝牙可配对状态，蓝灯闪烁。";
 "device_c100_troubleshoot_step1_title" = "Step 1 尝试清除眼镜配对信息";
-"device_c100_troubleshoot_step2_desc" = "请前往系统蓝牙设置内，找到眼镜蓝牙名称为【INMO Moment Max】+ 4 位编码";
+"device_c100_troubleshoot_step2_desc" = "请前往系统蓝牙设置内，找到眼镜蓝牙名称为【%1$@】+ 4 位编码";
 "device_c100_troubleshoot_step2_title" = "Step 2 请解除更早的蓝牙配对";
 "device_c100_troubleshoot_step3_title" = "Step 3 选择眼镜蓝牙并完成连接";
 "device_c100_troubleshoot_title" = "问题排查";
@@ -244,6 +243,10 @@
 "c100_settings_section_basic" = "眼镜基础设置";
 "c100_settings_section_camera" = "相机设置";
 "c100_settings_section_control" = "操控设置";
+"c100_glasses_language_title" = "眼镜语言切换";
+"c100_glasses_language_zh" = "中文播报";
+"c100_glasses_language_en" = "英语播报";
+"c100_glasses_language_ja" = "日语播报";
 "device_firmware_update_available" = "更新";
 "device_settings_about_device" = "关于眼镜";
 "device_settings_firmware_upgrade" = "固件更新";
@@ -316,6 +319,7 @@
 "ota_c100_legacy_bin_missing" = "固件包中找不到 WQ7036 固件（.bin）";
 "ota_c100_legacy_ambiguous_format" = "固件包中有多份 .%@，无法确定要升级的文件";
 "ota_c100_legacy_repack_failed" = "固件包重新压缩失败";
+"ota_do_not_interrupt_tip" = "升级过程中请勿操作手机开启飞行模式/关闭手机WIFI/关闭APP/APP处于后台中运行";
 "ota_download_complete_title" = "固件下载完成";
 "ota_download_eta_format" = "大约需要%d分钟";
 "ota_download_tip" = "升级时间与您的网络速度相关,请耐心等待";
@@ -353,6 +357,19 @@
 "update_found_title" = "发现新版本";
 "update_later" = "稍后更新";
 "update_now" = "立即更新";
+"ota_cancel_download" = "取消下载";
+"ota_cancel_update" = "取消更新";
+"ota_cancel_update_confirm_message" = "已下载或传输的进度将不会保留。";
+"ota_cancel_update_confirm_title" = "确认取消固件更新?";
+"ota_continue_update" = "继续更新";
+"ota_nav_downloading" = "固件下载";
+"ota_nav_waiting_install" = "等待安装";
+"ota_nav_installing" = "固件安装";
+"ota_nav_success" = "更新完成";
+"ota_nav_failure" = "更新失败";
+"ota_firmware_downloaded_title" = "固件已下载完成";
+"ota_firmware_package_downloaded" = "固件安装包已下载完成";
+"ota_waiting_install_tip" = "请点击“下一步”继续完成剩下的升级步骤";
 
 // Glasses / Capture Settings
 "c100_aspect_1080p_16_9" = "1080P 16:9横屏";
@@ -373,10 +390,12 @@
 "c100_duration_1min_detail" = "参数：单条录像最长 60 秒。\n效果：完整段落，单文件约 20–40MB。\n特色：会议发言、表演、教学等需要完整一段语境的场景。";
 "c100_duration_30s" = "30s";
 "c100_duration_30s_detail" = "参数：单条录像最长 30 秒（眼镜出厂默认）。\n效果：标准片段，单文件约 10–20MB。\n特色：日常记录的均衡档位；同步时间和片段完整度的最佳折中。";
-"c100_duration_3min" = "3min";
-"c100_duration_3min_detail" = "参数：单条录像最长 3 分钟。\n效果：长段落，单文件约 60–120MB。\n特色：完整演讲 / 课程 / 长对话等需长时连续记录的场景。";
+"c100_duration_2min" = "2min";
+"c100_duration_2min_detail" = "参数：单条录像最长 2 分钟。\n效果：长段落，单文件约 40–80MB。\n特色：完整演讲 / 课程 / 长对话等需长时连续记录的场景。";
 "c100_photo_3024x4032" = "6M 3:4竖屏";
 "c100_photo_4032x3024" = "12M 4:3横屏";
+"c110_photo_12m_3_4" = "12M 3:4竖屏";
+"c110_photo_12m_4_3" = "12M 4:3横屏";
 "c100_pickup_directional_30" = "定向30°";
 "c100_pickup_directional_30_detail" = "参数：拾音锥角 ±15°（合计 30°），波束最窄。\n效果：聚焦正前方说话人，背景噪声压制最强（≈ −15dB）。\n特色：单人访谈 / 安静会议室 / 远距离对讲；环境噪声大时优先选这档。";
 "c100_pickup_directional_60" = "定向60°";
@@ -386,6 +405,14 @@
 "c100_pickup_omnidirectional" = "全向拾音";
 "c100_pickup_omnidirectional_detail" = "参数：360° 全向拾音，不做波束聚焦。\n效果：捕捉空间内所有声音，保留环境氛围。\n特色：派对 / 演唱会 / 大会议室 / ASMR / 环境采样。";
 "c110_capture_settings_stabilization" = "视频防抖";
+"c110_duration_3min" = "3min";
+"c110_duration_3min_detail" = "参数：单条录像最长 3 分钟。\n效果：长段落，单文件约 60–120MB。\n特色：完整演讲 / 课程 / 长对话等需长时连续记录的场景。";
+"c110_video_1080p" = "1080P 30帧";
+"c110_video_1080p_detail" = "参数：1920×1080，30 帧，H.264 / MP4，防抖开启。\n效果：1080P 画质。\n特色：文件更小，播放兼容性好。";
+"c110_video_2k" = "2K 30帧";
+"c110_video_2k_detail" = "参数：2080×1560，30 帧，H.264 / MP4，防抖开启（出厂默认）。\n效果：2K 画质。\n特色：日常录像默认档。";
+"c110_video_4k" = "4K 25帧";
+"c110_video_4k_detail" = "参数：3840×2160，25 帧，H.264 / MP4，防抖开启。\n效果：4K 画质，帧率 25。\n特色：清晰度更高。";
 "c110_isp_log_save_title" = "保存相机调试日志";
 "c110_recording_hint_title" = "录音提示音";
 "c110_stabilization_failed_toast" = "防抖处理失败，已保存原视频";
@@ -458,6 +485,10 @@
 "c100_home_sync_button" = "同步";
 "c100_home_sync_completed" = "已同步完成";
 "c100_home_sync_failed" = "同步失败";
+"c110_wifi_open_timeout" = "WiFi AP 凭证获取超时，请确认眼镜已开启热点";
+"c110_wifi_join_timeout" = "WiFi AP 连接超时，请确认已连接眼镜热点";
+"c110_wifi_join_failed" = "WiFi 连接失败，请手动连接眼镜热点后重试";
+"c110_wifi_finish_timeout" = "连接眼镜热点超时，请重试";
 "c100_home_syncing" = "正在同步数据，请保持眼镜连接";
 "c100_home_tab_discover" = "发现";
 "c100_home_vlog_card_subtitle" = "将生活中的每一个美好瞬间，快速生成大片";
@@ -667,6 +698,7 @@
 "c110_vision_http_not_implemented" = "设备走的是 HTTP 方式回传图片，暂未实现";
 "c110_vision_receive_image_failed_fmt" = "接收图片失败：%@";
 "c110_vision_save_image_failed" = "图片保存失败";
+"c110_vision_capture_timeout" = "拍照超时，请重试";
 
 // Moments
 "c100_moment_edit_summary_text_caption" = "文案";
