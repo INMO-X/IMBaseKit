@@ -411,6 +411,9 @@
 "c110_video_1080p_detail" = "Specs: 1920×1080, 30 fps, H.264 / MP4, stabilization on.\nEffect: 1080P.\nBest for: smaller files and broad playback compatibility.";
 "c110_video_2k" = "2K 30FPS";
 "c110_video_2k_detail" = "Specs: 2080×1560, 30 fps, H.264 / MP4, stabilization on (factory default).\nEffect: 2K.\nBest for: everyday recording.";
+"c110_setting_video_orientation" = "Orientation";
+"c110_video_orientation_landscape" = "Landscape";
+"c110_video_orientation_portrait" = "Portrait";
 "c110_video_4k" = "4K 25FPS";
 "c110_video_4k_detail" = "Specs: 3840×2160, 25 fps, H.264 / MP4, stabilization on.\nEffect: 4K at 25 fps.\nBest for: higher detail.";
 "c110_isp_log_save_title" = "Save Camera Debug Logs";

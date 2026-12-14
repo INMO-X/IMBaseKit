@@ -411,6 +411,9 @@
 "c110_video_1080p_detail" = "参数：1920×1080，30 帧，H.264 / MP4，防抖开启。\n效果：1080P 画质。\n特色：文件更小，播放兼容性好。";
 "c110_video_2k" = "2K 30帧";
 "c110_video_2k_detail" = "参数：2080×1560，30 帧，H.264 / MP4，防抖开启（出厂默认）。\n效果：2K 画质。\n特色：日常录像默认档。";
+"c110_setting_video_orientation" = "横竖屏切换";
+"c110_video_orientation_landscape" = "横屏";
+"c110_video_orientation_portrait" = "竖屏";
 "c110_video_4k" = "4K 25帧";
 "c110_video_4k_detail" = "参数：3840×2160，25 帧，H.264 / MP4，防抖开启。\n效果：4K 画质，帧率 25。\n特色：清晰度更高。";
 "c110_isp_log_save_title" = "保存相机调试日志";
