@@ -5,7 +5,7 @@ PODS:
     - CocoaLumberjack/Core
   - Connectivity (8.0.1)
   - CryptoSwift (1.10.0)
-  - IMBaseKit (0.1.2):
+  - IMBaseKit (0.1.5):
     - CocoaLumberjack/Swift (= 3.9.1)
     - Connectivity (= 8.0.1)
     - CryptoSwift (= 1.10.0)
@@ -24,7 +24,7 @@ PODS:
   - ObjectMapper (4.4.2)
 
 DEPENDENCIES:
-  - IMBaseKit (from `https://github.com/INMO-X/IMBaseKit.git`, tag `0.1.2`)
+  - IMBaseKit (from `https://github.com/INMO-X/IMBaseKit.git`, tag `0.1.5`)
 
 SPEC REPOS:
   trunk:
@@ -41,25 +41,25 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   IMBaseKit:
     :git: https://github.com/INMO-X/IMBaseKit.git
-    :tag: 0.1.2
+    :tag: 0.1.5
 
 CHECKOUT OPTIONS:
   IMBaseKit:
     :git: https://github.com/INMO-X/IMBaseKit.git
-    :tag: 0.1.2
+    :tag: 0.1.5
 
 SPEC CHECKSUMS:
   Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
   CocoaLumberjack: e4ba3b414dfca8c1916c6303d37f63b3a95134c6
   Connectivity: f9e562568f32d7a297412d939edac9f3959db96f
   CryptoSwift: e2e7776512f250e66205955da748e7a4e4abffe0
-  IMBaseKit: ecbdbe48fb3f5d0dce7900ad0466c9376ee03b04
+  IMBaseKit: 2f3d7d8f48d54a881e97547f8deda9b0c3a6dabe
   Kingfisher: 64e06c7d1a9851ecff9d1b14f92ad01141263dae
   MMKV: d37bccee64404d7c3e1457fabd9368e78d69a80f
   MMKVCore: 065b61d4f942d3b6e1c913c378c120934f315ee4
   Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
   ObjectMapper: e6e4d91ff7f2861df7aecc536c92d8363f4c9677
 
-PODFILE CHECKSUM: 864e1375aafd3922165ae9390d2901285fa93478
+PODFILE CHECKSUM: 2a218e5bacf1175bc7077f1f9e51c81bf981dfb8
 
 COCOAPODS: 1.17.0
