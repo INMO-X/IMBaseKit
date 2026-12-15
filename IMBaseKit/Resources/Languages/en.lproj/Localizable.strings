@@ -276,6 +276,8 @@
 "c100_force_update_confirm" = "Update Now";
 "c100_force_update_message" = "This firmware is too old. Update to the latest version to keep using the device.";
 "c100_force_update_title" = "A new version is ready";
+"c100_ota_installing_tip" = "The glasses will restart automatically after installation is complete. Please wait patiently.";
+"c100_ota_installing_title" = "Installing Firmware";
 "c110_ota_badge_checking" = "Checking...";
 "c110_ota_badge_up_to_date" = "You’re up to date";
 "c110_ota_download_package_name" = "Downloading Firmware Package";

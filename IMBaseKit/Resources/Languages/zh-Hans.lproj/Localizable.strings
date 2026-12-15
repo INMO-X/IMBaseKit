@@ -276,6 +276,8 @@
 "c100_force_update_confirm" = "立即升级";
 "c100_force_update_message" = "当前固件版本过低，为保障您的使用体验，必须升级到最新版本后才能继续使用本设备。";
 "c100_force_update_title" = "全新版本，体验升级";
+"c100_ota_installing_tip" = "固件安装完成后眼镜将会自动重启，请耐心等待";
+"c100_ota_installing_title" = "固件正在安装";
 "c110_ota_badge_checking" = "检查中...";
 "c110_ota_badge_up_to_date" = "当前已经最新版本";
 "c110_ota_download_package_name" = "下载固件包";

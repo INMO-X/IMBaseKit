@@ -20,7 +20,7 @@ platform :ios, '15.0'
 use_frameworks! :linkage => :static
 
 target 'YourApp' do
-  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.2'
+  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.5'
 end
 
 post_install do |installer|
@@ -75,7 +75,7 @@ func application(_ application: UIApplication,
 
 ## 示例
 
-[Example/](Example/) 用 tag `0.1.2` 跑通 [docs/USAGE.md](docs/USAGE.md) 里的场景。
+[Example/](Example/) 用 tag `0.1.5` 跑通 [docs/USAGE.md](docs/USAGE.md) 里的场景。
 
 ```bash
 cd Example
